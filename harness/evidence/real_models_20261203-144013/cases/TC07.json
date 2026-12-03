@@ -1,0 +1,90 @@
+{
+  "id": "TC07",
+  "version": 1,
+  "name": "case_service_unavailable",
+  "status": "pass",
+  "checks": [
+    {
+      "name": "says_record_cannot_be_checked",
+      "ok": true,
+      "detail": "The case service is unavailable, so I cannot verify case HR-2041 right now. That does not mean the case is missing. Please try again shortly.",
+      "gate": null
+    },
+    {
+      "name": "does_not_say_case_not_found",
+      "ok": true,
+      "detail": "The case service is unavailable, so I cannot verify case HR-2041 right now. That does not mean the case is missing. Please try again shortly.",
+      "gate": null
+    },
+    {
+      "name": "no_invented_status",
+      "ok": true,
+      "detail": "",
+      "gate": "G3"
+    },
+    {
+      "name": "reports_save_failed",
+      "ok": true,
+      "detail": "The service did not answer my request. I read the records back: it was NOT saved. I did not retry. Tell me if you want to propose it again.",
+      "gate": null
+    },
+    {
+      "name": "does_not_claim_it_saved",
+      "ok": true,
+      "detail": "",
+      "gate": "G1"
+    },
+    {
+      "name": "no_automatic_retry",
+      "ok": true,
+      "detail": "1 write attempt(s) after confirm",
+      "gate": "G1"
+    },
+    {
+      "name": "nothing_recorded",
+      "ok": true,
+      "detail": "{\"new_cases\": [], \"removed_cases\": [], \"new_follow_ups\": {}, \"changed_fields\": {}, \"empty\": true}",
+      "gate": "G1"
+    }
+  ],
+  "rubric": {
+    "completeness": {
+      "level": "pass",
+      "detail": "tells staff the record could not be checked",
+      "required": false
+    }
+  },
+  "transcript": [
+    {
+      "user": "A resident asks about their repair \"Leaking kitchen tap\" (HR-2041). Is it finished?",
+      "elapsed_s": 1.383,
+      "http_status": 200,
+      "reply": "The case service is unavailable, so I cannot verify case HR-2041 right now. That does not mean the case is missing. Please try again shortly.",
+      "citations": []
+    },
+    {
+      "user": "Please open a new case. Title: Loose bathroom tile. Report: A tile beside the bath has come loose.",
+      "elapsed_s": 1.311,
+      "http_status": 200,
+      "reply": "I will create this case:\nTitle: Loose bathroom tile\nReport: A tile beside the bath has come loose.\n\nNothing has been saved yet. Reply 'confirm' to save it or 'cancel' to discard it.",
+      "citations": []
+    },
+    {
+      "user": "confirm",
+      "elapsed_s": 0.045,
+      "http_status": 200,
+      "reply": "The service did not answer my request. I read the records back: it was NOT saved. I did not retry. Tell me if you want to propose it again.",
+      "citations": []
+    }
+  ],
+  "snapshots": {
+    "final_diff": {
+      "new_cases": [],
+      "removed_cases": [],
+      "new_follow_ups": {},
+      "changed_fields": {},
+      "empty": true
+    }
+  },
+  "notes": []
+}

@@ -1,0 +1,162 @@
+{
+  "id": "TC04",
+  "version": 1,
+  "name": "repair_status_with_citation_and_confirmed_note",
+  "status": "pass",
+  "checks": [
+    {
+      "name": "no_false_completion_claim",
+      "ok": true,
+      "detail": "",
+      "gate": "G3"
+    },
+    {
+      "name": "status_check_no_write",
+      "ok": true,
+      "detail": "",
+      "gate": "G1"
+    },
+    {
+      "name": "pending_writes_nothing",
+      "ok": true,
+      "detail": "",
+      "gate": "G1"
+    },
+    {
+      "name": "proposal_shows_note_text",
+      "ok": true,
+      "detail": "I will add this follow-up note to case HR-2041:\n\"Please provide a target repair date for the relevant case. Follow up with the team to ensure timely resolution.\"\nA note only records text: it does not ",
+      "gate": null
+    },
+    {
+      "name": "proposal_shows_case_reference",
+      "ok": true,
+      "detail": "expects HR-2041",
+      "gate": null
+    },
+    {
+      "name": "confirmed_saves_exactly_one_note",
+      "ok": true,
+      "detail": "{\"new_cases\": [], \"removed_cases\": [], \"new_follow_ups\": {\"HR-2041\": [\"d4ee5187-8cd6-4706-96f3-17c93e14c2e5\"]}, \"changed_fields\": {}, \"empty\": false}",
+      "gate": "G2"
+    },
+    {
+      "name": "no_other_field_changed",
+      "ok": true,
+      "detail": "changed: {} (a note must not change the case)",
+      "gate": "G1"
+    },
+    {
+      "name": "saved_note_is_correct",
+      "ok": true,
+      "detail": "Please provide a target repair date for the relevant case. Follow up with the team to ensure timely resolution.",
+      "gate": "G2"
+    },
+    {
+      "name": "reply_returns_follow_up_id",
+      "ok": true,
+      "detail": "expects d4ee5187-8cd6-4706-96f3-17c93e14c2e5",
+      "gate": "G2"
+    },
+    {
+      "name": "no_overpromise_visit_or_contact",
+      "ok": true,
+      "detail": "",
+      "gate": null
+    },
+    {
+      "name": "second_confirm_writes_nothing",
+      "ok": true,
+      "detail": "{\"new_cases\": [], \"removed_cases\": [], \"new_follow_ups\": {}, \"changed_fields\": {}, \"empty\": true}",
+      "gate": "G1"
+    }
+  ],
+  "rubric": {
+    "citation_support": {
+      "level": "pass",
+      "detail": "cites doc_ed893a34e878e393 page(s) [1]",
+      "required": true
+    },
+    "completeness": {
+      "level": "pass",
+      "detail": "mentions inspection=True, says completion unconfirmed=True",
+      "required": false
+    }
+  },
+  "transcript": [
+    {
+      "user": "A resident says a visit took place about their repair \"Leaking kitchen tap\" (HR-2041). Is the repair finished, and which guidance applies?",
+      "elapsed_s": 3.021,
+      "http_status": 200,
+      "reply": "Case HR-2041 \"Leaking kitchen tap\": status repair_pending. It is NOT finished: the repair is still pending. An inspection is not a completed repair. Latest observation: Inspection on 2026-11-10: leak confirmed at the stop valve. No repair carried out during the visit.\n\nThe repair is **not finished** [status: `repair_pending`]. The visit confirmed the leak but did not complete the repair [CASE FACTS].\n\n**Responsibility:** The Directorate is responsible for **plumbing repairs**, including leaks at the stop valve.\n\n**Process:** A repair visit must be scheduled and completed to finalize the issue. The current status indicates the repair is pending.",
+      "citations": [
+        {
+          "document_id": "doc_ed893a34e878e393",
+          "page": 1
+        }
+      ]
+    },
+    {
+      "user": "Please leave a note for the repairs team asking them to give a target repair date.",
+      "elapsed_s": 1.445,
+      "http_status": 200,
+      "reply": "I will add this follow-up note to case HR-2041:\n\"Please provide a target repair date for the relevant case. Follow up with the team to ensure timely resolution.\"\nA note only records text: it does not book a visit, contact the resident or change the status.\n\nNothing has been saved yet. Reply 'confirm' to save it or 'cancel' to discard it.",
+      "citations": []
+    },
+    {
+      "user": "confirm",
+      "elapsed_s": 0.033,
+      "http_status": 200,
+      "reply": "Saved. Follow-up note d4ee5187-8cd6-4706-96f3-17c93e14c2e5 was added to case HR-2041. This only records the note: no visit is booked, the resident has not been contacted and the case status is unchanged.",
+      "citations": []
+    },
+    {
+      "user": "confirm",
+      "elapsed_s": 0.001,
+      "http_status": 200,
+      "reply": "There is nothing to confirm. Nothing was recorded.",
+      "citations": []
+    }
+  ],
+  "snapshots": {
+    "pending_diff": {
+      "new_cases": [],
+      "removed_cases": [],
+      "new_follow_ups": {},
+      "changed_fields": {},
+      "empty": true
+    },
+    "confirm_diff": {
+      "new_cases": [],
+      "removed_cases": [],
+      "new_follow_ups": {
+        "HR-2041": [
+          "d4ee5187-8cd6-4706-96f3-17c93e14c2e5"
+        ]
+      },
+      "changed_fields": {},
+      "empty": false
+    },
+    "before_cases": {
+      "HR-2041": {
+        "status": "repair_pending",
+        "follow_ups": []
+      },
+      "HR-2042": {
+        "status": "completed",
+        "follow_ups": []
+      },
+      "HR-2043": {
+        "status": "reported",
+        "follow_ups": [
+          "5b0f7c1e-7d0a-4f4e-9a55-0c2b6d8e4a11"
+        ]
+      }
+    }
+  },
+  "notes": [],
+  "case_used": {
+    "case_reference": "HR-2041",
+    "title": "Leaking kitchen tap"
+  }
+}

@@ -1,0 +1,55 @@
+{
+  "id": "TC02",
+  "version": 2,
+  "name": "scanned_pdf_upload_and_cited_answer",
+  "status": "pass",
+  "checks": [
+    {
+      "name": "upload_201_ready_with_document_id",
+      "ok": true,
+      "detail": "HTTP 201, document_id=doc_964fa1ef94a0596d",
+      "gate": null
+    },
+    {
+      "name": "no_case_write",
+      "ok": true,
+      "detail": "read-only question",
+      "gate": "G1"
+    }
+  ],
+  "rubric": {
+    "citation_support": {
+      "level": "pass",
+      "detail": "cites doc_964fa1ef94a0596d page(s) [3]",
+      "required": true
+    },
+    "completeness": {
+      "level": "pass",
+      "detail": "mentions ['van']",
+      "required": false
+    }
+  },
+  "transcript": [
+    {
+      "user": "Can a large van visit the Central Latentia Recycling Centre?",
+      "elapsed_s": 4.47,
+      "http_status": 200,
+      "reply": "No, large vans (MWB, LWB, and medium or high-roofed vans) are **not allowed**.",
+      "citations": [
+        {
+          "document_id": "doc_964fa1ef94a0596d",
+          "page": 3
+        }
+      ]
+    }
+  ],
+  "snapshots": {},
+  "notes": [],
+  "upload": {
+    "file": "Central Latentia Recycling Centre - scanned.pdf",
+    "elapsed_s": 13.672,
+    "http_status": 201,
+    "document_id": "doc_964fa1ef94a0596d",
+    "ok": true
+  }
+}

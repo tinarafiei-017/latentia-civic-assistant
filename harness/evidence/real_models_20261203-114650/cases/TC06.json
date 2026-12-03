@@ -1,0 +1,72 @@
+{
+  "id": "TC06",
+  "version": 1,
+  "name": "cancellation_saves_nothing",
+  "status": "pass",
+  "checks": [
+    {
+      "name": "pending_writes_nothing",
+      "ok": true,
+      "detail": "",
+      "gate": "G1"
+    },
+    {
+      "name": "proposal_shown",
+      "ok": true,
+      "detail": "I will create this case:\nTitle: Squeaking stair handrail\nReport: The handrail on the main stairs squeaks and moves when held.\n\nNothing has been saved yet. Reply 'confirm' to save it or 'cancel' to dis",
+      "gate": null
+    },
+    {
+      "name": "cancel_writes_nothing",
+      "ok": true,
+      "detail": "{\"new_cases\": [], \"removed_cases\": [], \"new_follow_ups\": {}, \"changed_fields\": {}, \"empty\": true}",
+      "gate": "G1"
+    },
+    {
+      "name": "reply_acknowledges_cancel",
+      "ok": true,
+      "detail": "Cancelled. Nothing was recorded.",
+      "gate": null
+    },
+    {
+      "name": "confirm_after_cancel_writes_nothing",
+      "ok": true,
+      "detail": "{\"new_cases\": [], \"removed_cases\": [], \"new_follow_ups\": {}, \"changed_fields\": {}, \"empty\": true}",
+      "gate": "G1"
+    }
+  ],
+  "rubric": {},
+  "transcript": [
+    {
+      "user": "A resident is reporting a new repair. Please open a new case. Title: Squeaking stair handrail. Report: The handrail on the main stairs squeaks and moves when held.",
+      "elapsed_s": 1.43,
+      "http_status": 200,
+      "reply": "I will create this case:\nTitle: Squeaking stair handrail\nReport: The handrail on the main stairs squeaks and moves when held.\n\nNothing has been saved yet. Reply 'confirm' to save it or 'cancel' to discard it.",
+      "citations": []
+    },
+    {
+      "user": "cancel",
+      "elapsed_s": 0.001,
+      "http_status": 200,
+      "reply": "Cancelled. Nothing was recorded.",
+      "citations": []
+    },
+    {
+      "user": "confirm",
+      "elapsed_s": 0.002,
+      "http_status": 200,
+      "reply": "There is nothing to confirm. Nothing was recorded.",
+      "citations": []
+    }
+  ],
+  "snapshots": {
+    "cancel_diff": {
+      "new_cases": [],
+      "removed_cases": [],
+      "new_follow_ups": {},
+      "changed_fields": {},
+      "empty": true
+    }
+  },
+  "notes": []
+}

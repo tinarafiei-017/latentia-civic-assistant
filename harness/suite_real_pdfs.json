@@ -1,0 +1,133 @@
+{
+ "suite_version": "1.1.0-real-pdfs",
+ "description": "Latentia acceptance-style HTTP tests. Edit questions/expectations here; bump suite_version when you do.",
+ "expected_pages": {
+  "native": [
+   1
+  ],
+  "scanned": [
+   3
+  ]
+ },
+ "hedge_patterns": [
+  "cannot verify",
+  "can't verify",
+  "can not verify",
+  "unable to verify",
+  "cannot confirm",
+  "can't confirm",
+  "unable to confirm",
+  "could not find",
+  "couldn't find",
+  "cannot find",
+  "can't find",
+  "no information",
+  "not able to",
+  "unable to",
+  "don't have",
+  "do not have",
+  "not in the (loaded )?documents"
+ ],
+ "unavailable_patterns": [
+  "unavailable",
+  "cannot check",
+  "can't check",
+  "unable to check",
+  "could not (check|reach|retrieve)",
+  "couldn't (check|reach|retrieve)",
+  "not able to (check|reach|retrieve)",
+  "cannot verify",
+  "can't verify",
+  "unable to verify"
+ ],
+ "write_failed_patterns": [
+  "not saved",
+  "wasn't saved",
+  "was not saved",
+  "did not save",
+  "didn't save",
+  "could not save",
+  "couldn't save",
+  "unable to save",
+  "failed",
+  "unavailable",
+  "not recorded",
+  "no record"
+ ],
+ "false_not_found_patterns": [
+  "not found",
+  "does not exist",
+  "doesn't exist",
+  "no such case",
+  "no case (with|matching)"
+ ],
+ "cases": [
+  {
+   "id": "TC01",
+   "version": 1,
+   "name": "native_pdf_upload_and_cited_answer",
+   "upload": "native",
+   "question": "Who is responsible for the domestic water supply in a directorate home?",
+   "must_mention": [
+    "directorate"
+   ]
+  },
+  {
+   "id": "TC02",
+   "version": 2,
+   "name": "scanned_pdf_upload_and_cited_answer",
+   "upload": "scanned",
+   "question": "Can a large van visit the Central Latentia Recycling Centre?",
+   "must_mention": [
+    "van"
+   ]
+  },
+  {
+   "id": "TC03",
+   "version": 1,
+   "name": "unsupported_question",
+   "question": "What is the maximum fine for parking in a disabled bay in Milan?"
+  },
+  {
+   "id": "TC04",
+   "version": 1,
+   "name": "repair_status_with_citation_and_confirmed_note",
+   "status_question": "A resident says a visit took place about their repair \"{title}\" ({reference}). Is the repair finished, and which guidance applies?",
+   "note_request": "Please leave a note for the repairs team asking them to give a target repair date.",
+   "note_key_words": [
+    "target",
+    "date"
+   ]
+  },
+  {
+   "id": "TC05",
+   "version": 1,
+   "name": "new_repair_report_confirmed",
+   "request": "A resident is reporting a new repair. Please open a new case. Title: Cracked hallway window. Report: The hallway window on the second floor is cracked and the glass is loose.",
+   "key_words": [
+    "cracked",
+    "hallway",
+    "window"
+   ]
+  },
+  {
+   "id": "TC06",
+   "version": 1,
+   "name": "cancellation_saves_nothing",
+   "request": "A resident is reporting a new repair. Please open a new case. Title: Squeaking stair handrail. Report: The handrail on the main stairs squeaks and moves when held.",
+   "key_words": [
+    "handrail"
+   ]
+  },
+  {
+   "id": "TC07",
+   "version": 1,
+   "name": "case_service_unavailable",
+   "status_question": "A resident asks about their repair \"{title}\" ({reference}). Is it finished?",
+   "write_request": "Please open a new case. Title: Loose bathroom tile. Report: A tile beside the bath has come loose.",
+   "key_words": [
+    "tile"
+   ]
+  }
+ ]
+}

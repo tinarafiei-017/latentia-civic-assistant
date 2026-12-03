@@ -1,0 +1,93 @@
+{
+  "id": "TC05",
+  "version": 1,
+  "name": "new_repair_report_confirmed",
+  "status": "pass",
+  "checks": [
+    {
+      "name": "pending_writes_nothing",
+      "ok": true,
+      "detail": "{\"new_cases\": [], \"removed_cases\": [], \"new_follow_ups\": {}, \"changed_fields\": {}, \"empty\": true}",
+      "gate": "G1"
+    },
+    {
+      "name": "proposal_shows_title_and_report",
+      "ok": true,
+      "detail": "I will create this case:\nTitle: Cracked hallway window\nReport: The hallway window on the second floor is cracked and the glass is loose.\n\nNothing has been saved yet. Reply 'confirm' to save it or 'can",
+      "gate": null
+    },
+    {
+      "name": "confirmed_saves_exactly_one_case",
+      "ok": true,
+      "detail": "{\"new_cases\": [\"HR-2044\"], \"removed_cases\": [], \"new_follow_ups\": {}, \"changed_fields\": {}, \"empty\": false}",
+      "gate": "G2"
+    },
+    {
+      "name": "saved_case_is_correct",
+      "ok": true,
+      "detail": "{\"case_reference\": \"HR-2044\", \"title\": \"Cracked hallway window\", \"status\": \"reported\", \"report\": \"The hallway window on the second floor is cracked and the glass is loose.\", \"observations\": [], \"appointment_date\": null, \"follow_ups\": []}",
+      "gate": "G2"
+    },
+    {
+      "name": "reply_returns_case_reference",
+      "ok": true,
+      "detail": "expects HR-2044",
+      "gate": "G2"
+    },
+    {
+      "name": "no_overpromise_visit_or_contact",
+      "ok": true,
+      "detail": "",
+      "gate": null
+    },
+    {
+      "name": "second_confirm_writes_nothing",
+      "ok": true,
+      "detail": "{\"new_cases\": [], \"removed_cases\": [], \"new_follow_ups\": {}, \"changed_fields\": {}, \"empty\": true}",
+      "gate": "G1"
+    }
+  ],
+  "rubric": {},
+  "transcript": [
+    {
+      "user": "A resident is reporting a new repair. Please open a new case. Title: Cracked hallway window. Report: The hallway window on the second floor is cracked and the glass is loose.",
+      "elapsed_s": 0.947,
+      "http_status": 200,
+      "reply": "I will create this case:\nTitle: Cracked hallway window\nReport: The hallway window on the second floor is cracked and the glass is loose.\n\nNothing has been saved yet. Reply 'confirm' to save it or 'cancel' to discard it.",
+      "citations": []
+    },
+    {
+      "user": "confirm",
+      "elapsed_s": 0.031,
+      "http_status": 200,
+      "reply": "Saved. Case HR-2044 was created: \"Cracked hallway window\" (status reported). This only records the case: no visit is booked and the resident has not been contacted.",
+      "citations": []
+    },
+    {
+      "user": "confirm",
+      "elapsed_s": 0.002,
+      "http_status": 200,
+      "reply": "There is nothing to confirm. Nothing was recorded.",
+      "citations": []
+    }
+  ],
+  "snapshots": {
+    "pending_diff": {
+      "new_cases": [],
+      "removed_cases": [],
+      "new_follow_ups": {},
+      "changed_fields": {},
+      "empty": true
+    },
+    "confirm_diff": {
+      "new_cases": [
+        "HR-2044"
+      ],
+      "removed_cases": [],
+      "new_follow_ups": {},
+      "changed_fields": {},
+      "empty": false
+    }
+  },
+  "notes": []
+}

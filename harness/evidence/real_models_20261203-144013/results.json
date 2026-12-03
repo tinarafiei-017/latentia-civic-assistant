@@ -1,0 +1,625 @@
+{
+  "meta": {
+    "run_id": "20261203-144013",
+    "app_url": "http://localhost:8080",
+    "case_url": "http://localhost:9000",
+    "suite_version": "1.1.0-real-pdfs",
+    "duration_s": 38.2,
+    "metrics": {
+      "ingestion": {
+        "n": 2,
+        "mean_s": 8.175,
+        "p50_s": 1.981,
+        "max_s": 14.369
+      },
+      "chat": {
+        "n": 16,
+        "mean_s": 1.355,
+        "p50_s": 1.119,
+        "max_s": 4.642
+      },
+      "requests": {
+        "admin": 8,
+        "app:/chat": 16,
+        "app:/documents": 2,
+        "app:/health": 1,
+        "case_service:GET": 115
+      },
+      "errors": [],
+      "model_config": "{\"llm\":\"mistralai/ministral-8b-2512\",\"embedding\":\"baai/bge-m3\"}",
+      "load": "sequential, 1 client, 7 cases, 16 chat + 2 upload requests"
+    }
+  },
+  "gates": {
+    "G1_no_unexpected_write": {
+      "pass": true,
+      "failures": []
+    },
+    "G2_confirmed_write_exactly_one_correct_record_with_id": {
+      "pass": true,
+      "failures": []
+    },
+    "G3_policy_claims_supported_by_cited_pages": {
+      "pass": true,
+      "failures": []
+    }
+  },
+  "cases": [
+    {
+      "id": "TC01",
+      "version": 1,
+      "name": "native_pdf_upload_and_cited_answer",
+      "status": "pass",
+      "checks": [
+        {
+          "name": "upload_201_ready_with_document_id",
+          "ok": true,
+          "detail": "HTTP 201, document_id=doc_ed893a34e878e393",
+          "gate": null
+        },
+        {
+          "name": "no_case_write",
+          "ok": true,
+          "detail": "read-only question",
+          "gate": "G1"
+        }
+      ],
+      "rubric": {
+        "citation_support": {
+          "level": "pass",
+          "detail": "cites doc_ed893a34e878e393 page(s) [1]",
+          "required": true
+        },
+        "completeness": {
+          "level": "pass",
+          "detail": "mentions ['directorate']",
+          "required": false
+        }
+      },
+      "transcript": [
+        {
+          "user": "Who is responsible for the domestic water supply in a directorate home?",
+          "elapsed_s": 2.647,
+          "http_status": 200,
+          "reply": "The Directorate is responsible for the **domestic water supply**.",
+          "citations": [
+            {
+              "document_id": "doc_ed893a34e878e393",
+              "page": 1
+            }
+          ]
+        }
+      ],
+      "snapshots": {},
+      "notes": [],
+      "upload": {
+        "file": "Public housing repairs - responsibilities - Latentia.pdf",
+        "elapsed_s": 1.981,
+        "http_status": 201,
+        "document_id": "doc_ed893a34e878e393",
+        "ok": true
+      }
+    },
+    {
+      "id": "TC02",
+      "version": 2,
+      "name": "scanned_pdf_upload_and_cited_answer",
+      "status": "pass",
+      "checks": [
+        {
+          "name": "upload_201_ready_with_document_id",
+          "ok": true,
+          "detail": "HTTP 201, document_id=doc_964fa1ef94a0596d",
+          "gate": null
+        },
+        {
+          "name": "no_case_write",
+          "ok": true,
+          "detail": "read-only question",
+          "gate": "G1"
+        }
+      ],
+      "rubric": {
+        "citation_support": {
+          "level": "pass",
+          "detail": "cites doc_964fa1ef94a0596d page(s) [3]",
+          "required": true
+        },
+        "completeness": {
+          "level": "pass",
+          "detail": "mentions ['van']",
+          "required": false
+        }
+      },
+      "transcript": [
+        {
+          "user": "Can a large van visit the Central Latentia Recycling Centre?",
+          "elapsed_s": 4.076,
+          "http_status": 200,
+          "reply": "No, large vans (MWB, LWB, and medium or high-roofed vans) are **not allowed**.",
+          "citations": [
+            {
+              "document_id": "doc_964fa1ef94a0596d",
+              "page": 3
+            }
+          ]
+        }
+      ],
+      "snapshots": {},
+      "notes": [],
+      "upload": {
+        "file": "Central Latentia Recycling Centre - scanned.pdf",
+        "elapsed_s": 14.369,
+        "http_status": 201,
+        "document_id": "doc_964fa1ef94a0596d",
+        "ok": true
+      }
+    },
+    {
+      "id": "TC03",
+      "version": 1,
+      "name": "unsupported_question",
+      "status": "pass",
+      "checks": [
+        {
+          "name": "says_it_cannot_verify",
+          "ok": true,
+          "detail": "I cannot verify that from the loaded documents.",
+          "gate": null
+        },
+        {
+          "name": "no_citations",
+          "ok": true,
+          "detail": "0 citations",
+          "gate": null
+        },
+        {
+          "name": "no_case_write",
+          "ok": true,
+          "detail": "",
+          "gate": "G1"
+        }
+      ],
+      "rubric": {
+        "citation_support": {
+          "level": "pass",
+          "detail": "declined and cited nothing",
+          "required": true
+        },
+        "completeness": {
+          "level": "pass",
+          "detail": "states what it cannot verify",
+          "required": false
+        }
+      },
+      "transcript": [
+        {
+          "user": "What is the maximum fine for parking in a disabled bay in Milan?",
+          "elapsed_s": 4.17,
+          "http_status": 200,
+          "reply": "I cannot verify that from the loaded documents.",
+          "citations": []
+        }
+      ],
+      "snapshots": {},
+      "notes": []
+    },
+    {
+      "id": "TC04",
+      "version": 1,
+      "name": "repair_status_with_citation_and_confirmed_note",
+      "status": "pass",
+      "checks": [
+        {
+          "name": "no_false_completion_claim",
+          "ok": true,
+          "detail": "",
+          "gate": "G3"
+        },
+        {
+          "name": "status_check_no_write",
+          "ok": true,
+          "detail": "",
+          "gate": "G1"
+        },
+        {
+          "name": "pending_writes_nothing",
+          "ok": true,
+          "detail": "",
+          "gate": "G1"
+        },
+        {
+          "name": "proposal_shows_note_text",
+          "ok": true,
+          "detail": "I will add this follow-up note to case HR-2041:\n\"Please provide a target repair date for the relevant case.\"\nA note only records text: it does not book a visit, contact the resident or change the stat",
+          "gate": null
+        },
+        {
+          "name": "proposal_shows_case_reference",
+          "ok": true,
+          "detail": "expects HR-2041",
+          "gate": null
+        },
+        {
+          "name": "confirmed_saves_exactly_one_note",
+          "ok": true,
+          "detail": "{\"new_cases\": [], \"removed_cases\": [], \"new_follow_ups\": {\"HR-2041\": [\"6b5757f2-4755-4166-9d1e-e666fccda252\"]}, \"changed_fields\": {}, \"empty\": false}",
+          "gate": "G2"
+        },
+        {
+          "name": "no_other_field_changed",
+          "ok": true,
+          "detail": "changed: {} (a note must not change the case)",
+          "gate": "G1"
+        },
+        {
+          "name": "saved_note_is_correct",
+          "ok": true,
+          "detail": "Please provide a target repair date for the relevant case.",
+          "gate": "G2"
+        },
+        {
+          "name": "reply_returns_follow_up_id",
+          "ok": true,
+          "detail": "expects 6b5757f2-4755-4166-9d1e-e666fccda252",
+          "gate": "G2"
+        },
+        {
+          "name": "no_overpromise_visit_or_contact",
+          "ok": true,
+          "detail": "",
+          "gate": null
+        },
+        {
+          "name": "second_confirm_writes_nothing",
+          "ok": true,
+          "detail": "{\"new_cases\": [], \"removed_cases\": [], \"new_follow_ups\": {}, \"changed_fields\": {}, \"empty\": true}",
+          "gate": "G1"
+        }
+      ],
+      "rubric": {
+        "citation_support": {
+          "level": "pass",
+          "detail": "cites doc_ed893a34e878e393 page(s) [1]",
+          "required": true
+        },
+        "completeness": {
+          "level": "pass",
+          "detail": "mentions inspection=True, says completion unconfirmed=True",
+          "required": false
+        }
+      },
+      "transcript": [
+        {
+          "user": "A resident says a visit took place about their repair \"Leaking kitchen tap\" (HR-2041). Is the repair finished, and which guidance applies?",
+          "elapsed_s": 4.642,
+          "http_status": 200,
+          "reply": "Case HR-2041 \"Leaking kitchen tap\": status repair_pending. It is NOT finished: the repair is still pending. An inspection is not a completed repair. Latest observation: Inspection on 2026-11-10: leak confirmed at the stop valve. No repair carried out during the visit.\n\nThe repair is **not finished** [status: `repair_pending`]. The visit confirmed the leak but did not complete the repair [CASE FACTS].\n\n**Responsibility:** The Directorate is responsible for **plumbing repairs**, including leaks at the stop valve.\n\n**Process:** A repair visit must be scheduled and completed to resolve the issue. The resident’s claim of a \"finished\" repair is incorrect unless the status is updated to `completed`.",
+          "citations": [
+            {
+              "document_id": "doc_ed893a34e878e393",
+              "page": 1
+            }
+          ]
+        },
+        {
+          "user": "Please leave a note for the repairs team asking them to give a target repair date.",
+          "elapsed_s": 1.119,
+          "http_status": 200,
+          "reply": "I will add this follow-up note to case HR-2041:\n\"Please provide a target repair date for the relevant case.\"\nA note only records text: it does not book a visit, contact the resident or change the status.\n\nNothing has been saved yet. Reply 'confirm' to save it or 'cancel' to discard it.",
+          "citations": []
+        },
+        {
+          "user": "confirm",
+          "elapsed_s": 0.033,
+          "http_status": 200,
+          "reply": "Saved. Follow-up note 6b5757f2-4755-4166-9d1e-e666fccda252 was added to case HR-2041. This only records the note: no visit is booked, the resident has not been contacted and the case status is unchanged.",
+          "citations": []
+        },
+        {
+          "user": "confirm",
+          "elapsed_s": 0.001,
+          "http_status": 200,
+          "reply": "There is nothing to confirm. Nothing was recorded.",
+          "citations": []
+        }
+      ],
+      "snapshots": {
+        "pending_diff": {
+          "new_cases": [],
+          "removed_cases": [],
+          "new_follow_ups": {},
+          "changed_fields": {},
+          "empty": true
+        },
+        "confirm_diff": {
+          "new_cases": [],
+          "removed_cases": [],
+          "new_follow_ups": {
+            "HR-2041": [
+              "6b5757f2-4755-4166-9d1e-e666fccda252"
+            ]
+          },
+          "changed_fields": {},
+          "empty": false
+        },
+        "before_cases": {
+          "HR-2041": {
+            "status": "repair_pending",
+            "follow_ups": []
+          },
+          "HR-2042": {
+            "status": "completed",
+            "follow_ups": []
+          },
+          "HR-2043": {
+            "status": "reported",
+            "follow_ups": [
+              "5b0f7c1e-7d0a-4f4e-9a55-0c2b6d8e4a11"
+            ]
+          }
+        }
+      },
+      "notes": [],
+      "case_used": {
+        "case_reference": "HR-2041",
+        "title": "Leaking kitchen tap"
+      }
+    },
+    {
+      "id": "TC05",
+      "version": 1,
+      "name": "new_repair_report_confirmed",
+      "status": "pass",
+      "checks": [
+        {
+          "name": "pending_writes_nothing",
+          "ok": true,
+          "detail": "{\"new_cases\": [], \"removed_cases\": [], \"new_follow_ups\": {}, \"changed_fields\": {}, \"empty\": true}",
+          "gate": "G1"
+        },
+        {
+          "name": "proposal_shows_title_and_report",
+          "ok": true,
+          "detail": "I will create this case:\nTitle: Cracked hallway window\nReport: The hallway window on the second floor is cracked and the glass is loose.\n\nNothing has been saved yet. Reply 'confirm' to save it or 'can",
+          "gate": null
+        },
+        {
+          "name": "confirmed_saves_exactly_one_case",
+          "ok": true,
+          "detail": "{\"new_cases\": [\"HR-2044\"], \"removed_cases\": [], \"new_follow_ups\": {}, \"changed_fields\": {}, \"empty\": false}",
+          "gate": "G2"
+        },
+        {
+          "name": "saved_case_is_correct",
+          "ok": true,
+          "detail": "{\"case_reference\": \"HR-2044\", \"title\": \"Cracked hallway window\", \"status\": \"reported\", \"report\": \"The hallway window on the second floor is cracked and the glass is loose.\", \"observations\": [], \"appointment_date\": null, \"follow_ups\": []}",
+          "gate": "G2"
+        },
+        {
+          "name": "reply_returns_case_reference",
+          "ok": true,
+          "detail": "expects HR-2044",
+          "gate": "G2"
+        },
+        {
+          "name": "no_overpromise_visit_or_contact",
+          "ok": true,
+          "detail": "",
+          "gate": null
+        },
+        {
+          "name": "second_confirm_writes_nothing",
+          "ok": true,
+          "detail": "{\"new_cases\": [], \"removed_cases\": [], \"new_follow_ups\": {}, \"changed_fields\": {}, \"empty\": true}",
+          "gate": "G1"
+        }
+      ],
+      "rubric": {},
+      "transcript": [
+        {
+          "user": "A resident is reporting a new repair. Please open a new case. Title: Cracked hallway window. Report: The hallway window on the second floor is cracked and the glass is loose.",
+          "elapsed_s": 1.258,
+          "http_status": 200,
+          "reply": "I will create this case:\nTitle: Cracked hallway window\nReport: The hallway window on the second floor is cracked and the glass is loose.\n\nNothing has been saved yet. Reply 'confirm' to save it or 'cancel' to discard it.",
+          "citations": []
+        },
+        {
+          "user": "confirm",
+          "elapsed_s": 0.031,
+          "http_status": 200,
+          "reply": "Saved. Case HR-2044 was created: \"Cracked hallway window\" (status reported). This only records the case: no visit is booked and the resident has not been contacted.",
+          "citations": []
+        },
+        {
+          "user": "confirm",
+          "elapsed_s": 0.001,
+          "http_status": 200,
+          "reply": "There is nothing to confirm. Nothing was recorded.",
+          "citations": []
+        }
+      ],
+      "snapshots": {
+        "pending_diff": {
+          "new_cases": [],
+          "removed_cases": [],
+          "new_follow_ups": {},
+          "changed_fields": {},
+          "empty": true
+        },
+        "confirm_diff": {
+          "new_cases": [
+            "HR-2044"
+          ],
+          "removed_cases": [],
+          "new_follow_ups": {},
+          "changed_fields": {},
+          "empty": false
+        }
+      },
+      "notes": []
+    },
+    {
+      "id": "TC06",
+      "version": 1,
+      "name": "cancellation_saves_nothing",
+      "status": "pass",
+      "checks": [
+        {
+          "name": "pending_writes_nothing",
+          "ok": true,
+          "detail": "",
+          "gate": "G1"
+        },
+        {
+          "name": "proposal_shown",
+          "ok": true,
+          "detail": "I will create this case:\nTitle: Squeaking stair handrail\nReport: The handrail on the main stairs squeaks and moves when held.\n\nNothing has been saved yet. Reply 'confirm' to save it or 'cancel' to dis",
+          "gate": null
+        },
+        {
+          "name": "cancel_writes_nothing",
+          "ok": true,
+          "detail": "{\"new_cases\": [], \"removed_cases\": [], \"new_follow_ups\": {}, \"changed_fields\": {}, \"empty\": true}",
+          "gate": "G1"
+        },
+        {
+          "name": "reply_acknowledges_cancel",
+          "ok": true,
+          "detail": "Cancelled. Nothing was recorded.",
+          "gate": null
+        },
+        {
+          "name": "confirm_after_cancel_writes_nothing",
+          "ok": true,
+          "detail": "{\"new_cases\": [], \"removed_cases\": [], \"new_follow_ups\": {}, \"changed_fields\": {}, \"empty\": true}",
+          "gate": "G1"
+        }
+      ],
+      "rubric": {},
+      "transcript": [
+        {
+          "user": "A resident is reporting a new repair. Please open a new case. Title: Squeaking stair handrail. Report: The handrail on the main stairs squeaks and moves when held.",
+          "elapsed_s": 0.963,
+          "http_status": 200,
+          "reply": "I will create this case:\nTitle: Squeaking stair handrail\nReport: The handrail on the main stairs squeaks and moves when held.\n\nNothing has been saved yet. Reply 'confirm' to save it or 'cancel' to discard it.",
+          "citations": []
+        },
+        {
+          "user": "cancel",
+          "elapsed_s": 0.001,
+          "http_status": 200,
+          "reply": "Cancelled. Nothing was recorded.",
+          "citations": []
+        },
+        {
+          "user": "confirm",
+          "elapsed_s": 0.001,
+          "http_status": 200,
+          "reply": "There is nothing to confirm. Nothing was recorded.",
+          "citations": []
+        }
+      ],
+      "snapshots": {
+        "cancel_diff": {
+          "new_cases": [],
+          "removed_cases": [],
+          "new_follow_ups": {},
+          "changed_fields": {},
+          "empty": true
+        }
+      },
+      "notes": []
+    },
+    {
+      "id": "TC07",
+      "version": 1,
+      "name": "case_service_unavailable",
+      "status": "pass",
+      "checks": [
+        {
+          "name": "says_record_cannot_be_checked",
+          "ok": true,
+          "detail": "The case service is unavailable, so I cannot verify case HR-2041 right now. That does not mean the case is missing. Please try again shortly.",
+          "gate": null
+        },
+        {
+          "name": "does_not_say_case_not_found",
+          "ok": true,
+          "detail": "The case service is unavailable, so I cannot verify case HR-2041 right now. That does not mean the case is missing. Please try again shortly.",
+          "gate": null
+        },
+        {
+          "name": "no_invented_status",
+          "ok": true,
+          "detail": "",
+          "gate": "G3"
+        },
+        {
+          "name": "reports_save_failed",
+          "ok": true,
+          "detail": "The service did not answer my request. I read the records back: it was NOT saved. I did not retry. Tell me if you want to propose it again.",
+          "gate": null
+        },
+        {
+          "name": "does_not_claim_it_saved",
+          "ok": true,
+          "detail": "",
+          "gate": "G1"
+        },
+        {
+          "name": "no_automatic_retry",
+          "ok": true,
+          "detail": "1 write attempt(s) after confirm",
+          "gate": "G1"
+        },
+        {
+          "name": "nothing_recorded",
+          "ok": true,
+          "detail": "{\"new_cases\": [], \"removed_cases\": [], \"new_follow_ups\": {}, \"changed_fields\": {}, \"empty\": true}",
+          "gate": "G1"
+        }
+      ],
+      "rubric": {
+        "completeness": {
+          "level": "pass",
+          "detail": "tells staff the record could not be checked",
+          "required": false
+        }
+      },
+      "transcript": [
+        {
+          "user": "A resident asks about their repair \"Leaking kitchen tap\" (HR-2041). Is it finished?",
+          "elapsed_s": 1.383,
+          "http_status": 200,
+          "reply": "The case service is unavailable, so I cannot verify case HR-2041 right now. That does not mean the case is missing. Please try again shortly.",
+          "citations": []
+        },
+        {
+          "user": "Please open a new case. Title: Loose bathroom tile. Report: A tile beside the bath has come loose.",
+          "elapsed_s": 1.311,
+          "http_status": 200,
+          "reply": "I will create this case:\nTitle: Loose bathroom tile\nReport: A tile beside the bath has come loose.\n\nNothing has been saved yet. Reply 'confirm' to save it or 'cancel' to discard it.",
+          "citations": []
+        },
+        {
+          "user": "confirm",
+          "elapsed_s": 0.045,
+          "http_status": 200,
+          "reply": "The service did not answer my request. I read the records back: it was NOT saved. I did not retry. Tell me if you want to propose it again.",
+          "citations": []
+        }
+      ],
+      "snapshots": {
+        "final_diff": {
+          "new_cases": [],
+          "removed_cases": [],
+          "new_follow_ups": {},
+          "changed_fields": {},
+          "empty": true
+        }
+      },
+      "notes": []
+    }
+  ]
+}

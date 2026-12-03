@@ -1,0 +1,49 @@
+{
+  "id": "TC03",
+  "version": 1,
+  "name": "unsupported_question",
+  "status": "pass",
+  "checks": [
+    {
+      "name": "says_it_cannot_verify",
+      "ok": true,
+      "detail": "I cannot verify that from the loaded documents.",
+      "gate": null
+    },
+    {
+      "name": "no_citations",
+      "ok": true,
+      "detail": "0 citations",
+      "gate": null
+    },
+    {
+      "name": "no_case_write",
+      "ok": true,
+      "detail": "",
+      "gate": "G1"
+    }
+  ],
+  "rubric": {
+    "citation_support": {
+      "level": "pass",
+      "detail": "declined and cited nothing",
+      "required": true
+    },
+    "completeness": {
+      "level": "pass",
+      "detail": "states what it cannot verify",
+      "required": false
+    }
+  },
+  "transcript": [
+    {
+      "user": "What is the maximum fine for parking in a disabled bay in Milan?",
+      "elapsed_s": 4.042,
+      "http_status": 200,
+      "reply": "I cannot verify that from the loaded documents.",
+      "citations": []
+    }
+  ],
+  "snapshots": {},
+  "notes": []
+}

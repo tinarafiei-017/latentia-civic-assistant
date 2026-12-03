@@ -1,0 +1,27 @@
+{
+ "version": "1.0",
+ "note": "gold = filename substring + accepted pages. Written from extracted/ text; Tina should review.",
+ "questions": [
+  {"id":"Q01","q":"Who is responsible for the domestic water supply in a council house?","gold":[{"doc":"Public housing repairs","pages":[1]}]},
+  {"id":"Q02","q":"Does the council replace light bulbs in my home?","gold":[{"doc":"Public housing repairs","pages":[2]}]},
+  {"id":"Q03","q":"What is the maximum number of units for a bulky uplift collection?","gold":[{"doc":"Booking a bulky uplift","pages":[1]},{"doc":"Items we collect","pages":[1]}]},
+  {"id":"Q04","q":"How many units does a washing machine count as?","gold":[{"doc":"Items we collect","pages":[4]}]},
+  {"id":"Q05","q":"How often can a resident book a bulky uplift?","gold":[{"doc":"Booking a bulky uplift","pages":[1]}]},
+  {"id":"Q06","q":"By what time must a missed bin be reported?","gold":[{"doc":"Report a missed bin","pages":[1]}]},
+  {"id":"Q07","q":"What should I do if my bin is still not collected after five working days?","gold":[{"doc":"Report a missed bin","pages":[2]}]},
+  {"id":"Q08","q":"Can large vans enter the recycling centre?","gold":[{"doc":"Central Latentia Recycling","pages":[3]}]},
+  {"id":"Q09","q":"What are the opening hours of the recycling centre?","gold":[{"doc":"Central Latentia Recycling","pages":[1]}]},
+  {"id":"Q10","q":"Is paint accepted at the recycling centre?","gold":[{"doc":"Central Latentia Recycling","pages":[2]}]},
+  {"id":"Q11","q":"Is there a phone service in Polish?","gold":[{"doc":"Contact us by phone","pages":[1]}]},
+  {"id":"Q12","q":"Who looks after defects on a trunk road?","gold":[{"doc":"Road maintenance","pages":[1]}]},
+  {"id":"Q13","q":"How do I report a faulty street light?","gold":[{"doc":"Street lighting","pages":[1]}]},
+  {"id":"Q14","q":"Which tribunal can a homeowner go to if unhappy with the factor?","gold":[{"doc":"Written Statement","pages":[9,10]}]},
+  {"id":"Q15","q":"What VAT rate applies to the factoring fee?","gold":[{"doc":"Written Statement","pages":[7]}]},
+  {"id":"Q16","q":"Up to what amount can the factor authorise a repair without consulting owners?","gold":[{"doc":"Written Statement","pages":[6]}]},
+  {"id":"Q17","q":"What is the target time for an urgent communal repair?","gold":[{"doc":"Written Statement","pages":[5]}]},
+  {"id":"Q18","q":"What is a sinking fund and how is it used?","gold":[{"doc":"Written Statement","pages":[8]}]},
+  {"id":"Q19","q":"How long does the council take to respond to a Stage 2 complaint?","gold":[{"doc":"Complaints procedure","pages":[1]},{"doc":"Written Statement","pages":[9]}]},
+  {"id":"Q20","q":"When can I take my complaint to the Ombudsman?","gold":[{"doc":"Complaints procedure","pages":[2]}]},
+  {"id":"Q21","q":"Can I complain about a Penalty Charge Notice?","gold":[{"doc":"Make a complaint","pages":[2]}]}
+ ]
+}
