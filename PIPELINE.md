@@ -117,7 +117,15 @@ Chunk id: `<document>:p<page>:c<index>`. Result on the 12 PDFs: 46 pages, 59 chu
 - Re-uploading a PDF replaces its points. A different embedding size (another model) recreates the collection: re-upload the PDFs (or delete the `app-data` and `qdrant-data` volumes).
 - Tested with a fake embedding server: a query with no shared keyword finds the right chunk through Qdrant only; re-upload replaces points; data survives a restart; dimension change works. NOT tested: a real Qdrant server container and real embedding models (no Docker or OpenRouter access in the build sandbox).
 
-## 5. Agent (`agent.py`, `cases.py`)
+### Prompts (`app/prompts/`)
+
+The language model is used in three places only: intent classification, rerank and the grounded answer. Their texts are plain files, not Python strings:
+`prompts/answer.md`, `answer_reminder.md`, `rerank.md`, `intent.md` (list and purpose in `prompts/README.md`).
+`core/prompts.py` loads them once at start-up; a missing file stops the app immediately with a clear message.
+Prompts change what the model says, never whether something is saved: confirm-before-write, one write, no retry and "cannot verify" are enforced in `agent/agent.py`.
+After editing a prompt: `docker compose up --build -d`, then run the harness again.
+
+## 5. Agent (`app/agent/agent.py`, `app/agent/cases.py`)
 
 - Cookie `latentia_sid` -> server-side session (pending proposal, last case). In memory: lost on restart.
 - Read: `GET /cases`, `GET /cases/{ref}`. Status sentence is built from the `status` field: "inspection is not a completed repair".

@@ -6,19 +6,13 @@ import os
 import re
 import sys
 
-from core import llm
+from core import llm, prompts
 from rag.store import Index, tokens
 
 HEDGE = ("I cannot verify that from the loaded documents, so I won't guess. "
          "Please check with the relevant team or rephrase the question.")
 
-SYSTEM = """You answer questions for front-desk staff of the Latentia Civic Services Directorate.
-Use ONLY the numbered SOURCES (and CASE FACTS if given). Cite every claim with [n] using the source numbers.
-If the sources do not support the answer, reply exactly: I cannot verify that from the loaded documents.
-Rules for cases: the case `status` field is the truth. An inspection or visit is NOT a completed repair; only
-status "completed" means finished. Recording a note does not book a visit or contact the resident.
-Never write the labels SOURCES or CASE FACTS in the answer; cite only with [n].
-Be short and direct."""
+SYSTEM = prompts.load("answer")
 
 
 def _sentences(text: str) -> list[str]:
@@ -37,9 +31,7 @@ def rerank(hits, query: str, k: int = 5):
     if llm.llm_configured():
         try:
             listing = "\n\n".join(f"[{i}] {c.text[:700]}" for i, (c, _, _) in enumerate(hits, 1))
-            out = llm.chat([{"role": "system", "content":
-                             "Score how useful each passage is for answering the question, 0 (useless) to 10 "
-                             '(answers it). Reply JSON only: {"scores":[n1,n2,...]} one number per passage, in order.'},
+            out = llm.chat([{"role": "system", "content": prompts.load("rerank")},
                             {"role": "user", "content": f"QUESTION: {query}\n\n{listing}"}], json_mode=True)
             scores = json.loads(out)["scores"]
             if len(scores) == len(hits):
@@ -81,8 +73,7 @@ def _llm_answer(hits, question, case_facts):
         if not used and "cannot verify" not in text.lower():
             # the model answered without [n] markers: ask once more, stricter (read-only, safe to repeat)
             text = llm.chat([{"role": "system", "content": SYSTEM},
-                             {"role": "user", "content": user + "\n\nREMINDER: every sentence must end with "
-                              "the source number in square brackets, for example [1]."}])
+                             {"role": "user", "content": user + "\n\n" + prompts.load("answer_reminder")}])
     except llm.ModelError:
         return ("I cannot verify that right now: the language model is unavailable. "
                 "Nothing was recorded."), []
@@ -101,7 +92,7 @@ def _llm_answer(hits, question, case_facts):
 
 
 def _clean(text: str) -> str:
-    """Remove [n] markers and internal prompt labels the model may echo (e.g. [CASE FACTS])."""
+    """Remove [n] markers and any internal prompt labels the model may echo (e.g. [CASE FACTS])."""
     text = re.sub(r"\s*\[\d+\]", "", text)
     text = re.sub(r"\s*\[(?:CASE FACTS|SOURCES?)\]", "", text, flags=re.I)
     return text.strip()

@@ -14,7 +14,7 @@ import uuid
 from dataclasses import dataclass, field
 
 from agent import cases
-from core import llm
+from core import llm, prompts
 from rag import qa
 from rag.store import Index
 
@@ -78,14 +78,7 @@ def _classify(msg: str, known_refs: list[str]) -> dict:
     if llm.llm_configured():
         try:
             out = llm.chat([
-                {"role": "system", "content":
-                 "Classify the staff message. Reply JSON only: "
-                 '{"intent":"ask|lookup|new_case|follow_up","ref":null|string,"title":null|string,'
-                 '"report":null|string,"note":null|string}. '
-                 "new_case = they want a NEW case recorded (title/report copied from the message, not invented). "
-                 "follow_up = they want a note/follow-up saved on an existing case (note = what the note should say). "
-                 "lookup = asks about the status of a specific case. ask = anything else. "
-                 f"Known case references: {known_refs}."},
+                {"role": "system", "content": prompts.load("intent").replace("{known_refs}", str(known_refs))},
                 {"role": "user", "content": msg}], json_mode=True)
             data = json.loads(out)
             if data.get("intent") in {"ask", "lookup", "new_case", "follow_up"}:

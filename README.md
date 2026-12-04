@@ -1,11 +1,21 @@
 # Latentia civic assistant (Workshop 8)
 
 ```
-app/                 the assistant (FastAPI): /health, /documents, /chat   [skeleton]
-dummy_case_service/  our own copy of the case service contract (dev/test only)
-harness/             7 versioned HTTP tests, rubric, mock assistant (see harness/README.md)
-docker-compose.yml
-.env.example
+app/                     the assistant (FastAPI): GET /health, POST /documents, POST /chat
+  main.py                entry point, cookie `latentia_sid`
+  core/                  config.py (env settings), llm.py (OpenAI-compatible client), prompts.py (loader)
+  prompts/               the text sent to the language model (answer, rerank, intent): edit here, see prompts/README.md
+  ingestion/             extract.py, ocr.py, layout.py, tables.py, chunking.py   (PDF -> clean chunks)
+  rag/                   store.py (BM25 + fusion), vectordb.py (Qdrant), qa.py (rerank, grounded answer, citations)
+  agent/                 agent.py (state machine, write safety), cases.py (case service client)
+  eval/                  retrieval eval, extraction audit, dev extract
+  tests/                 test_lost_response.py (a write whose answer is lost is never retried)
+dummy_case_service/      our own copy of the case service contract (dev/test only)
+harness/                 7 versioned HTTP tests, rubric, mock assistant (see harness/README.md)
+models/                  the 3 OCR ONNX models (mounted into the container)
+docker-compose.yml       app + qdrant (+ dummy-cases with `--profile dev`)
+.env.example             copy to .env (never committed)
+PIPELINE.md              how every stage works and why
 ```
 
 ## Run the dummy case service alone

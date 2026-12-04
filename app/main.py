@@ -9,7 +9,7 @@ import threading
 from fastapi import FastAPI, HTTPException, Request, Response, UploadFile
 from pydantic import BaseModel
 
-from core import llm
+from core import llm, prompts
 from agent.agent import Agent
 from ingestion.chunking import build_chunks
 from core.config import settings
@@ -18,6 +18,7 @@ from ingestion.ocr import OcrEngine
 from rag.store import Index
 
 log = logging.getLogger("latentia")
+prompts.load_all()                   # a missing prompt file stops the app here, at start-up
 app = FastAPI(title="Latentia civic assistant")
 index = Index()
 agent = Agent(index)
