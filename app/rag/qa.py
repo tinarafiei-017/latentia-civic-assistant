@@ -58,8 +58,12 @@ def answer(index: Index, question: str, case_facts: str = "", query: str = "",
     return _extractive(hits, question, min_cover)
 
 
+_MARK = re.compile(r"\[\s*(\d+(?:\s*[,;]\s*\d+)*)\s*\]")   # [1] and also [1, 2]
+
+
 def _used(text, hits):
-    return sorted({int(n) for n in re.findall(r"\[(\d+)\]", text) if 1 <= int(n) <= len(hits)})
+    nums = {int(n) for grp in _MARK.findall(text) for n in re.findall(r"\d+", grp)}
+    return sorted(n for n in nums if 1 <= n <= len(hits))
 
 
 def _llm_answer(hits, question, case_facts):
@@ -93,8 +97,9 @@ def _llm_answer(hits, question, case_facts):
 
 def _clean(text: str) -> str:
     """Remove [n] markers and any internal prompt labels the model may echo (e.g. [CASE FACTS])."""
-    text = re.sub(r"\s*\[\d+\]", "", text)
+    text = re.sub(r"\s*" + _MARK.pattern, "", text)
     text = re.sub(r"\s*\[(?:CASE FACTS|SOURCES?)\]", "", text, flags=re.I)
+    text = re.sub(r"\s*\*\*\s*\*\*", "", text)
     return text.strip()
 
 
